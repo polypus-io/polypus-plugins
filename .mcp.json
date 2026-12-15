@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "polypus": {
+      "type": "http",
+      "url": "https://walter.tailc7f07d.ts.net/polypus/mcp"
+    }
+  }
+}

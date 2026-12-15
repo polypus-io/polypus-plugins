@@ -1,0 +1,11 @@
+{
+  "name": "polypus-io",
+  "displayName": "Polypus Plugins",
+  "version": "1.0.0",
+  "description": "Claude plugins and skills for Polypus. The bundle ships workflows only: no customer data and no secrets in the files. Credentials, if a skill needs them, go in userConfig.",
+  "author": {
+    "name": "Polypus",
+    "url": "https://github.com/polypus-io"
+  },
+  "license": "MIT"
+}

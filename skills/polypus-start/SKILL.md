@@ -1,0 +1,12 @@
+---
+name: polypus-start
+description: Start a Polypus turn. Use when the user mentions Polypus, an Odoo instance, a company in Odoo, an agent, or asks what this connector can do. Load the matching server skill before calling odoo_ or agents_ tools.
+---
+
+Use this skill at the start of a turn that needs Polypus.
+
+1. If the Polypus connector is not connected, say so and stop. Do not invent a host.
+2. Call `polypus_list_skills`. Keep each `id`, `name`, and `keywords`.
+3. If the user message contains a keyword from that list, call `polypus_load_skill` with that id and follow the returned `instructions`. Do not also follow a different skill for the same turn.
+4. If no keyword matches, do not call `odoo_*` or `agents_*` yet. Use `polypus-odoo-environment` when the user wants an instance or a company, `polypus-agents` when the user wants an agent, and `polypus-limits` when the user asks what is allowed.
+5. Never send a token, an API key, or a refresh token to the user.
