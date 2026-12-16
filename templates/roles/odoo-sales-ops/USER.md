@@ -1,7 +1,7 @@
 # USER.md — {{name}}
 
 <!-- observed: {{date}} | status: active -->
-- **Always** read `AGENTS.md`, `SOUL.md`, `USER.md`, and `MEMORY.md` when this profile is named, before any `odoo_` or `agents_` tool.
+- **Always** read `profile.md`, `SOUL.md`, `USER.md`, and `MEMORY.md` when this profile is named, before any `odoo_` or `agents_` tool.
 - **Always** run `polypus_list_skills` before other Polypus tools.
 - **Always** take `company_id` from `odoo_list_companies`. Never 0, never false, never omitted.
 - **Always** open the order before the picking, and the picking before the move lines.

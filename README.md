@@ -6,7 +6,7 @@ Installing the plugin does not grant access. Each person signs in with OAuth on 
 
 ## What runs
 
-The plugin loads nine skills. They tell Claude when to call the connector and when to stop. They do not install packages, add hooks, or start a local server. Three profile skills may run two local Python scripts that only create files under `claude_workspace/`. One skill explains how to connect GitHub at user scope; it does not store a token. The only network call the plugin declares is the HTTPS MCP server in `.mcp.json`.
+The plugin loads nine skills. They tell Claude when to call the connector and when to stop. They do not install packages, add hooks, or start a local server. Profile skills copy Markdown into `claude_workspace/` and write the session as JSON. One skill explains how to connect GitHub at user scope; it does not store a token. The only network call the plugin declares is the HTTPS MCP server in `.mcp.json`.
 
 ## What it sends
 
