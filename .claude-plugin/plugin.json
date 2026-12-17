@@ -1,7 +1,7 @@
 {
   "name": "polypus-io",
   "displayName": "Polypus Plugins",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "homepage": "https://polipus.io/en/polypus",
   "repository": "https://github.com/polypus-io/polypus-plugins",
   "documentationUrl": "https://github.com/polypus-io/polypus-plugins/blob/main/README.md",

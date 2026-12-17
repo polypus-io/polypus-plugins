@@ -6,7 +6,7 @@ Installing the plugin does not grant access. Each person signs in with OAuth on 
 
 ## What runs
 
-The plugin loads nine skills. They tell Claude when to call the connector and when to stop. They do not install packages, add hooks, or start a local server. Profile skills copy Markdown into `claude_workspace/` and write the session as JSON. One skill explains how to connect GitHub at user scope; it does not store a token. The only network call the plugin declares is the HTTPS MCP server in `.mcp.json`.
+The plugin loads eight skills. They tell Claude when to call the connector and when to stop. They do not install packages, add hooks, or start a local server. Profile skills copy Markdown into the open project folder the user is working in, under `claude_workspace/`, and write the session as JSON there. The only network call the plugin declares is the HTTPS MCP server in `.mcp.json`.
 
 ## What it sends
 
@@ -32,4 +32,3 @@ The access token lasts ten minutes. The refresh token lasts thirty days and rota
 - `polypus-odoo-profile` creates or lists a working profile on disk. It does not change the Odoo user.
 - `polypus-odoo-profile-load` reads that profile before any Odoo or agent tool.
 - `polypus-odoo-session` writes the session JSON at the end of the turn.
-- `polypus-github-setup` tells the user how to connect GitHub for the repositories named in the active profile. The token is not stored here.
