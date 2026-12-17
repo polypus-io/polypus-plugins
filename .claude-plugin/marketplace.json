@@ -9,7 +9,7 @@
     {
       "name": "polypus-io",
       "source": "./",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "description": "Skills for Polypus Odoo instances and agents over the remote MCP connector."
     }
   ]
