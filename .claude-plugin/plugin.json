@@ -1,13 +1,13 @@
 {
   "name": "polypus-io",
   "displayName": "Polypus Plugins",
-  "version": "1.0.14",
-  "homepage": "https://polypus.ai",
+  "version": "1.0.15",
+  "homepage": "https://polipus.io/en/polypus",
   "repository": "https://github.com/polypus-io/polypus-plugins",
   "documentationUrl": "https://github.com/polypus-io/polypus-plugins/blob/main/README.md",
   "supportUrl": "https://github.com/polypus-io/polypus-plugins/issues",
-  "privacyPolicyUrl": "https://polypus.ai/privacy_policy",
-  "termsOfServiceUrl": "https://polypus.ai/commercial_terms",
+  "privacyPolicyUrl": "https://polipus.io/privacy_policy",
+  "termsOfServiceUrl": "https://polipus.io/commercial_terms",
   "description": "Claude plugins and skills for Polypus. The bundle ships workflows only: no customer data and no secrets in the files. Credentials, if a skill needs them, go in userConfig.",
   "author": {
     "name": "Polypus",
