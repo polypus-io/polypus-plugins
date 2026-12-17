@@ -1,4 +1,4 @@
-# Profile — {{name}}
+# AGENTS.md — {{name}}
 
 {{description}}
 
@@ -10,7 +10,7 @@ Reply to the operator in Spanish. Identifiers stay in English.
 
 Read all four files before any `odoo_` or `agents_` tool:
 
-1. `profile.md`
+1. `AGENTS.md`
 2. `SOUL.md`
 3. `USER.md`
 4. `MEMORY.md`
@@ -44,7 +44,11 @@ Variant `{{role}}`. See `docs/MEMORY_MODEL.md`.
 | C | none | No SQLite. |
 | Deliverables | `log/DD-MM-YY/` | A written report. Not a substitute for A. |
 
-Before the final reply of a substantive turn, write `sessions/DD-MM-YYYY/<uuid>.json` with `id`, `profile`, `created`, `title`, `summary`, `messages`, `files_referenced`, `plans`, `scripts_used`, and `scripts_created`.
+Before the final reply of a substantive turn, run the interpreter named by the `python` key in `claude_workspace/workspace.json`:
+
+```text
+<python> claude_workspace/{{name}}/scripts/session_write.py --project <open project> --python <python> --profile {{name}} --title "..." --summary "..." --message user:"..." --message assistant:"..."
+```
 
 No API keys, tokens, or passwords in the JSON, in `MEMORY.md`, or in chat.
 
@@ -53,7 +57,7 @@ No API keys, tokens, or passwords in the JSON, in `MEMORY.md`, or in chat.
 - Do not paste an API key, a token, or a password.
 - Do not invent an instance host, a company id, or an agent name.
 - Do not write an administration model. The server blocks it.
-- Do not replace these files with a shorter set.
+- Do not rewrite this profile by hand. The bootstrap owns the layout.
 
 ## Identity
 

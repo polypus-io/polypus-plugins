@@ -1,4 +1,4 @@
-# Profile — {{name}}
+# AGENTS.md — {{name}}
 
 {{description}}
 
@@ -10,7 +10,7 @@ Reply to the operator in Spanish. Identifiers stay in English.
 
 Read all four files before any `odoo_` or `agents_` tool:
 
-1. `profile.md`
+1. `AGENTS.md`
 2. `SOUL.md`
 3. `USER.md`
 4. `MEMORY.md`
@@ -53,7 +53,11 @@ Variant `{{role}}`. See `docs/MEMORY_MODEL.md`.
 | C | none | No SQLite. |
 | Deliverables | `log/DD-MM-YY/` | A written report of an order or a receipt. Not a substitute for A. |
 
-Before the final reply of a substantive turn, write `sessions/DD-MM-YYYY/<uuid>.json` with `id`, `profile`, `created`, `title`, `summary`, `messages`, `files_referenced`, `plans`, `scripts_used`, and `scripts_created`.
+Before the final reply of a substantive turn, run the interpreter named by the `python` key in `claude_workspace/workspace.json`:
+
+```text
+<python> claude_workspace/{{name}}/scripts/session_write.py --project <open project> --python <python> --profile {{name}} --title "..." --summary "..." --message user:"..." --message assistant:"..."
+```
 
 No API keys, tokens, or passwords in the JSON, in `MEMORY.md`, or in chat.
 

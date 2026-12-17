@@ -6,7 +6,7 @@ Canonical rule for **all** profiles under `cursor_workspace/agent_profiles/`. Sk
 
 | Layer | Store | When | Content |
 |-------|--------|------|---------|
-| **A. Cursor conversation** | `sessions/DD-MM-YYYY/<id>.json` | End of every substantive turn | `messages` (user + assistant), `files_referenced`, `plans`, `scripts_used`, `scripts_created`. Day folder = Chile UTC−4. **Not** secrets. |
+| **A. Cursor conversation** | `sessions/DD-MM-YYYY/<id>.json` | End of every substantive Cursor turn | `messages` (user + assistant), `files_referenced`, `plans`, `scripts_used` / `scripts_created`. Tool: `session_write.py`. Day folder = Chile UTC−4. Cursor `.plan.md` files are copied with `--plan-file` into `plans/`. **Not** secrets. |
 | **B. Durable persona** | `USER.md`, `MEMORY.md` (or `memories/*`) | Main session with operator; when a rule or decision is stable | Directives and distilled facts. OpenClaw-style. |
 | **C. Domain structured** | **Optional** SQLite (`data/*.db`) | Only when the role needs queryable domain notes (e.g. instanciador: slug/port decisions) | Tags, decisions, recall. **Not** a substitute for layer A. |
 
@@ -50,18 +50,18 @@ Canonical rule for **all** profiles under `cursor_workspace/agent_profiles/`. Sk
 
 - **A** mandatory (`sessions/DD-MM-YYYY/<id>.json`) on Cursor.
 - **B** `memories/USER.md`, `memories/MEMORY.md`, daily files.
-- **C** `data/notes.db` after an instance task. The notes database is not a substitute for the session JSON.
-- When the work is substantive, write the session JSON and update the notes database.
+- **C** `data/notes.db` + `memory_write.py` after instance/repo task (Hermes closure).
+- Both closures when work is substantive: `session_write.py` **and** `memory_write.py`.
 
 ## Bootstrap checklist (new profile)
 
-1. `sessions/README.md` and `plans/`.
-2. Document layers A–C in `profile.md` and `docs/MEMORY_MODEL.md`.
+1. `sessions/README.md` + `scripts/session_write.py` + `plans/` (Cursor plans land here via `--plan-file`).
+2. Document layer A–C in `AGENTS.md` (or `docs/MEMORY_MODEL.md` symlinked in README).
 3. If SQLite: keep `*.db` gitignored; never put chat transcripts in DB only.
 4. Register in `registry.json` + `.cursor/subagents/<id>.md`.
 
 ## Updating existing profiles
 
-1. Add missing `sessions/`.
-2. Add a **Memory model** section to `profile.md`.
-3. Do not remove an existing notes database. Add the session JSON alongside.
+1. Add missing `sessions/` + `session_write.py`.
+2. Add **Memory model** section to `AGENTS.md` per variant above.
+3. Do not remove existing SQLite/`memory_write` — add JSON alongside.
